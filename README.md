@@ -1,12 +1,39 @@
-# React + Vite
+# Mushtaq Ahmed, portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My portfolio site, with 20 client websites in a 3D ring you can drag.
 
-Currently, two official plugins are available:
+Live: https://my-portfolio-swart-nu.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![Home page](public/share.jpg)
 
-## Expanding the ESLint configuration
+Built with React, Vite, Three.js and GSAP.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run it
+
+```
+npm install
+npm run dev
+```
+
+`npm run build` makes the production files in `dist`.
+
+## Change the content
+
+| What | Where |
+| --- | --- |
+| Phone, email, links, jobs, education, skills | `src/data/profile.js` |
+| Client sites and GitHub apps | `src/data/projects.js` |
+| CV | `public/Mushtaq-Ahmed.pdf` |
+| Colours | top of `src/index.css` |
+
+To add a client site, add an entry in `src/data/projects.js` and save two screenshots with the same `id`:
+`public/work/<id>.webp` (1100 x 687) and `public/work/ring/<id>.webp` (512 x 320).
+
+A site with a `color` shows as a large card. The others go in the sliding rows.
+
+## How the motion works
+
+- `src/three/ring.js` draws the ring and the dust. It loads after the text, stops when it is off screen, and can be dragged or paused.
+- `src/three/character.js` moves the character in the middle. It bends one picture (`public/character/body.webp`) so the head turns towards the pointer, and draws the eyes separately so they look around and blink. Tap him and he says hello.
+- GSAP ScrollTrigger opens the ring, stacks the project cards and slides the gallery rows.
+- Visitors who ask their device for reduced motion get a still page. Browsers without WebGL get a photo and a row of images.
